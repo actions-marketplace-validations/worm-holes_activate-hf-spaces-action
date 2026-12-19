@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Activate sleeping Spaces
-        uses: worm-holes/activate-hf-spaces-action@v1
+        uses: worm-holes/activate-hf-spaces-action@main
         with:
           tokens: ${{ secrets.HF_TOKENS }}
 ```
@@ -44,12 +44,7 @@ The action runs in a Docker container and:
 
 ## Versions
 
-Use a specific tag to pin the action version, e.g. `@v1` or `@v1.0.0`. We recommend tagging a `v1` major tag on the commit you want to release:
-
-```sh
-git tag -a v1 -m "v1"
-git push origin v1
-```
+Reference the action with `@main` to always use the latest commit on the main branch.
 
 ## License
 
