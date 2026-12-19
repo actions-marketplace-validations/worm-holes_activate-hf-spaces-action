@@ -1,0 +1,13 @@
+name: "Activate Hugging Face Spaces"
+description: "Wake up sleeping Gradio Spaces on Hugging Face using your access tokens"
+author: "worm-holes"
+branding:
+  icon: "play-circle"
+  color: "orange"
+inputs:
+  tokens:
+    description: 'One or more Hugging Face access tokens, separated by ";"'
+    required: true
+runs:
+  using: "docker"
+  image: "Dockerfile"

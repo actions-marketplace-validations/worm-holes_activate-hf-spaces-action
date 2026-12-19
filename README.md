@@ -1,36 +1,57 @@
-# activate-hf-spaces-action
+# Activate Hugging Face Spaces
 
-#### Description
-activate-hf-spaces-action
+A GitHub Action that wakes up sleeping Gradio Spaces on Hugging Face. It scans every Space owned by you and your organizations, and restarts the ones that are in `SLEEPING` stage.
 
-#### Software Architecture
-Software architecture description
+## Inputs
 
-#### Installation
+| Input    | Description                                    | Required |
+| -------- | ---------------------------------------------- | -------- |
+| `tokens` | Hugging Face access token(s), separated by `;` | `true`   |
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## Usage
 
-#### Instructions
+```yaml
+name: Wake up my Spaces
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+on:
+  schedule:
+    - cron: '0 */2 * * *' # every 2 hours
+  workflow_dispatch:
 
-#### Contribution
+jobs:
+  activate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Activate sleeping Spaces
+        uses: worm-holes/activate-hf-spaces-action@v1
+        with:
+          tokens: ${{ secrets.HF_TOKEN }}
+```
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+### Setting up your token
 
+1. Create a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (read permission is enough for your own Spaces; to restart Spaces owned by your organizations, make sure the token's user is a member).
+2. Add it as a repository secret: **Settings → Secrets and variables → Actions → New repository secret**, name it `HF_TOKEN`.
+3. To activate Spaces owned by multiple accounts, pass several tokens separated by `;`:
+   `tokens: ${{ secrets.HF_TOKEN_1 }};${{ secrets.HF_TOKEN_2 }}`
 
-#### Gitee Feature
+## How it works
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+The action runs in a Docker container and:
+
+1. Resolves the identity of each token, including the organizations it belongs to.
+2. Lists all Spaces for those authors and filters Gradio Spaces in `SLEEPING` stage.
+3. Calls `restart_space` for each one. If the server responds with `403`, it falls back to renaming the Space back and forth, which forces a restart.
+
+## Versions
+
+Use a specific tag to pin the action version, e.g. `@v1` or `@v1.0.0`. We recommend tagging a `v1` major tag on the commit you want to release:
+
+```sh
+git tag -a v1 -m "v1"
+git push origin v1
+```
+
+## License
+
+This project is licensed under the terms of the LICENSE file.

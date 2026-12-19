@@ -1,0 +1,2 @@
+huggingface_hub==1.33.0
+tqdm==4.67.1
