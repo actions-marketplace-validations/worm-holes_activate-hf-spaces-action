@@ -25,15 +25,14 @@ jobs:
       - name: Activate sleeping Spaces
         uses: worm-holes/activate-hf-spaces-action@v1
         with:
-          tokens: ${{ secrets.HF_TOKEN }}
+          tokens: ${{ secrets.HF_TOKENS }}
 ```
 
 ### Setting up your token
 
 1. Create a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (read permission is enough for your own Spaces; to restart Spaces owned by your organizations, make sure the token's user is a member).
-2. Add it as a repository secret: **Settings → Secrets and variables → Actions → New repository secret**, name it `HF_TOKEN`.
-3. To activate Spaces owned by multiple accounts, pass several tokens separated by `;`:
-   `tokens: ${{ secrets.HF_TOKEN_1 }};${{ secrets.HF_TOKEN_2 }}`
+2. Add it as a repository secret: **Settings → Secrets and variables → Actions → New repository secret**, name it `HF_TOKENS`.
+3. To activate Spaces owned by multiple accounts, pass several tokens separated by `;`.
 
 ## How it works
 
