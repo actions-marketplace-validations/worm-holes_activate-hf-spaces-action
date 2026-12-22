@@ -9,5 +9,19 @@ inputs:
     description: 'One or more Hugging Face access tokens, separated by ";"'
     required: true
 runs:
-  using: "docker"
-  image: "Dockerfile"
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      shell: bash
+      run: python -m pip install --disable-pip-version-check -r "$GITHUB_ACTION_PATH/requirements.txt"
+
+    - name: Activate sleeping Spaces
+      shell: bash
+      run: python "$GITHUB_ACTION_PATH/activate.py" --tokens "$INPUT_TOKENS"
+      env:
+        INPUT_TOKENS: ${{ inputs.tokens }}

@@ -36,7 +36,7 @@ jobs:
 
 ## How it works
 
-The action runs in a Docker container and:
+The composite action runs directly on the GitHub-hosted runner and:
 
 1. Resolves the identity of each token, including the organizations it belongs to.
 2. Lists all Spaces for those authors and filters Gradio Spaces in `SLEEPING` stage.
